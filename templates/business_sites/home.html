@@ -1,0 +1,50 @@
+{% extends "business_sites/base.html" %}
+{% load static %}
+{% block title %}{{ site.title }}: {{ site.hero }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>{{ site.hero }}</h1>
+      <p class="lead">{{ site.description }}</p>
+      <div class="row"><a class="btn" href="{% url 'contact' %}">{{ site.labels.cta }}</a><a class="hero-phone" href="tel:{{ site.phone_link }}">{{ site.phone }}</a></div>
+      <p class="hero-hours">{{ site.hours }}</p>
+    </div>
+    <div class="cluster" data-picker="engine">
+      <p class="cluster-title" id="lamps-title">Qaysi chiroq yondi? Bosib ko‘ring</p>
+      <div class="lamps" role="group" aria-labelledby="lamps-title">
+        <button type="button" class="lamp amber" data-pick="engine" aria-label="Dvigatel chirog‘i"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h5v-4h6v-3h12v3h5l4 5h4v12h-4l-4 5H19l-4-4h-2v-5H8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="lamp red" data-pick="oil" aria-label="Moy bosimi chirog‘i"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22l7-3 6 4h14l9-6v5l-11 11H13l-4-7H6z M38 31c0 2 1.5 4 3 4s3-2 3-4-3-6-3-6-3 4-3 6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="lamp red" data-pick="battery" aria-label="Akkumulyator chirog‘i"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15h36v22H6zM12 15v-4h6v4M30 15v-4h6v4M13 26h7M33 22v8M29 26h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="lamp red" data-pick="brake" aria-label="Tormoz chirog‘i"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 12a18 18 0 0 0 0 24M38 12a18 18 0 0 1 0 24M24 17v9M24 30v1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+        <button type="button" class="lamp amber" data-pick="tyre" aria-label="Shina bosimi chirog‘i"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10c-5 6-5 20 0 26h20c5-6 5-20 0-26M10 40h4l2-3h16l2 3h4M24 16v10M24 30v1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="lamp red" data-pick="temp" aria-label="Harorat chirog‘i"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v20M24 14h7M24 20h7M8 36c4 3 8-3 12 0s8 3 12 0 8-3 10 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="30" r="4" fill="currentColor"/></svg></button>
+      </div>
+      <div class="readout" data-panel="engine"><span class="level amber">Tez orada tekshiring</span><h2>Dvigatelni tekshirish</h2><p>Boshqaruv bloki xatoni yozib qo‘ygan. Sabab sensordan tortib o‘t oldirish tizimigacha bo‘lishi mumkin. Chiroq miltillasa, tezlikni pasaytiring.</p><a class="btn" href="{% url 'contact' %}?service_type=Diagnostika&amp;topic=Dvigatel+chirog%E2%80%98i">Diagnostikaga yozilish</a></div>
+      <div class="readout" data-panel="oil" hidden><span class="level red">Darhol to‘xtang</span><h2>Moy bosimi past</h2><p>Dvigatelni o‘chiring va moy darajasini tekshiring. Bu chiroq bilan yurish dvigatelni ishdan chiqarishi mumkin. Mashinani evakuatorda olib keling.</p><a class="btn" href="{% url 'contact' %}?service_type=Moy+almashtirish&amp;topic=Moy+bosimi+chirog%E2%80%98i">Usta bilan bog‘lanish</a></div>
+      <div class="readout" data-panel="battery" hidden><span class="level red">Yaqin servisga boring</span><h2>Zaryadlash tizimi</h2><p>Generator akkumulyatorni zaryadlamayapti. Mashina zaryad tugaguncha yuradi; konditsioner va magnitolani o‘chirib, servisga keling.</p><a class="btn" href="{% url 'contact' %}?service_type=Diagnostika&amp;topic=Akkumulyator+chirog%E2%80%98i">Diagnostikaga yozilish</a></div>
+      <div class="readout" data-panel="brake" hidden><span class="level red">Xavfli: tekshirmasdan yurmang</span><h2>Tormoz tizimi</h2><p>Qo‘l tormozi tushirilganini tekshiring. Chiroq o‘chmasa, tormoz suyuqligi kam yoki kolodkalar yeyilgan bo‘lishi mumkin.</p><a class="btn" href="{% url 'contact' %}?service_type=Tormoz+tizimi&amp;topic=Tormoz+chirog%E2%80%98i">Tormozni tekshirtirish</a></div>
+      <div class="readout" data-panel="tyre" hidden><span class="level amber">Bugun tekshiring</span><h2>Shina bosimi</h2><p>Kamida bitta g‘ildirakda bosim tushgan. Shinalarni ko‘zdan kechiring va yaqin kompressorda bosimni tekshiring.</p><a class="btn" href="{% url 'contact' %}?service_type=Shina+xizmati&amp;topic=Shina+bosimi+chirog%E2%80%98i">Shina xizmatiga yozilish</a></div>
+      <div class="readout" data-panel="temp" hidden><span class="level red">Darhol to‘xtang</span><h2>Dvigatel qizib ketdi</h2><p>Xavfsiz joyda to‘xtab, dvigatelni o‘chiring. Issiq radiator qopqog‘ini ochmang. Sovutish tizimini tekshirish kerak.</p><a class="btn" href="{% url 'contact' %}?service_type=Sovutish+tizimi&amp;topic=Harorat+chirog%E2%80%98i">Usta bilan bog‘lanish</a></div>
+    </div>
+  </div>
+</section>
+<section class="wrap block">
+  <div class="block-head split"><h2>Xizmatlar va narxlar</h2><p>Ish haqi. Ehtiyot qism narxi ishdan oldin aytiladi.</p></div>
+  {% include "business_sites/_items.html" %}
+</section>
+<section class="flow">
+  <div class="wrap block">
+    <h2>Mashina servisda qanday yo‘l bosadi</h2>
+    <ol class="flow-list">
+      <li><h3>Qabul</h3><p>Muammoni eshitamiz, probegni yozib, mashinani ko‘zdan kechiramiz.</p></li>
+      <li><h3>Diagnostika</h3><p>Sababini aniqlaymiz va eskirgan detallarni sizga ko‘rsatamiz.</p></li>
+      <li><h3>Narxni kelishish</h3><p>Ish va qism narxini aytamiz. Rozilik bermaguningizcha ish boshlanmaydi.</p></li>
+      <li><h3>Ta’mir</h3><p>Usta ishni bajaradi, almashtirilgan eski detallar sizga qaytariladi.</p></li>
+      <li><h3>Topshirish</h3><p>Sinov yurishidan keyin mashinani va bajarilgan ishlar varaqasini olasiz.</p></li>
+    </ol>
+  </div>
+</section>
+{% include "business_sites/_faq.html" %}
+{% include "business_sites/_visit.html" %}
+{% endblock %}
